@@ -1,4 +1,4 @@
-## Milestones
+## 大事记
 
 ### 阶段一：实现RV64G的移植并upstream
 
