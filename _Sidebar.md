@@ -1,4 +1,4 @@
-- [Home](Home)
+- [主页](Home)
 - 入门
 - 项目管理
   - [路线图](Project-Roadmap)
