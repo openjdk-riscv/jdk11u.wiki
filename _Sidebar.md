@@ -4,4 +4,4 @@
   - [路线图](Project-Roadmap)
   - [测试状态](Testing-Status)
 - 社区活动
-  - 参加开发者会议
+  - [参加开发者会议](https://github.com/cnrv/RISCV-East-Asia-Biweekly-Sync)
