@@ -18,8 +18,8 @@
 
 ## 项目管理
 
-- [Project roadmap](Project-Roadmap)
-- [Testing status](Testing-Status)
+- [路线图](Project-Roadmap)
+- [测试状态](Testing-Status)
 
 ## 社区活动
 
