@@ -1,1 +1,1 @@
-- Openjdk11.0.9.1-ga Zero VM在HiFive Unleashed上的SPECjvm测试结果：https://github.com/openjdk-riscv/jdk11u/issues/9
+- Openjdk11.0.9.1-ga Zero VM在HiFive Unleashed上的SPECjvm2008de上的测试结果：https://github.com/openjdk-riscv/jdk11u/issues/9
