@@ -15,6 +15,7 @@
 ## 入门
 
 - [交叉编译RV32G的OpenJDK11(ZERO)](https://zhuanlan.zhihu.com/p/344502147)
+- [编译JDK所需额外库的安装脚本](External-Libraries)
 
 ## 项目管理
 
