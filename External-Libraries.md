@@ -1,0 +1,139 @@
+### 在编译之前我们还需要安装一些额外的库的riscv版本，列表如下：
+- ALSA
+- CUPS
+- LIBPNG
+- Freetype2
+- Fontconfig
+- zlib
+- libuuid
+- libxml2
+- libpthread-stubs
+- libffi
+- X11
+
+### 执行下述脚本进行下载：
+```
+#!/bin/bash
+mkdir build && cd build 
+
+git clone --depth=1 https://github.com/libffi/libffi
+
+git clone --depth=1 https://github.com/apple/cups
+
+git clone --depth=1 https://github.com/libexpat/libexpat
+
+git clone --depth=1 https://github.com/madler/zlib
+
+git clone --depth=1 https://github.com/glennrp/libpng
+
+git clone --depth=1 https://git.savannah.nongnu.org/git/freetype/freetype2.git
+
+git clone --depth=1 https://github.com/json-c/json-c && cd json-c && git checkout json-c-0.13 && cd ..
+
+git clone --depth=1 https://gitlab.freedesktop.org/fontconfig/fontconfig
+
+git clone --depth=1 https://github.com/alsa-project/alsa-lib
+
+git clone --depth=1 https://github.com/karelzak/util-linux
+
+wget https://download.savannah.gnu.org/releases/freetype/freetype-2.10.4.tar.gz && tar -xzvf freetype-2.10.4.tar.gz && mv freetype-2.10.4 freetype2
+
+mkdir xorg && cd xorg && wget https://raw.githubusercontent.com/azul-research/jdk-riscv/riscv/dev-riscv/toolchain/xorg_modules && git clone --depth=1 git://anongit.freedesktop.org/git/xorg/util/modular util/modular
+
+cd ..
+```
+### 之后配置执行下述脚本，手动配置工具链的路径以安装相关依赖库的RV32G版本：
+```
+#!/bin/bash
+
+# exit on error
+set -e
+
+if [ ! -n "$1" ];then
+    echo "Please designate riscv toolchain path"
+    exit 1
+else
+    riscvpath=$1
+    echo "riscv toolchian path was set as: $riscvpath"
+fi
+
+export PATH=$riscvpath/bin:$PATH
+export sysroot=$riscvpath/sysroot
+export prefix=$sysroot/usr
+
+cd build
+# libffi
+cd libffi && ./autogen.sh && ./configure --host=riscv32-unknown-linux-gnu --prefix=$prefix 
+
+make && make install
+
+cd -
+
+# cups
+cd cups && ./configure --host=riscv32-unknown-linux-gnu --disable-ssl --disable-gssapi --disable-avahi --disable-libusb --disable-dbus --disable-systemd
+
+make CFLAGS="-Wno-error=sign-conversion" CXXFLAGS="-Wno-error=sign-conversion" && make install DSTROOT=$sysroot
+
+cd -
+
+# libexpat
+cd libexpat/expat && ./buildconf.sh &&./configure --host=riscv32-unknown-linux-gnu --prefix=$prefix
+make && make install
+
+cd -
+
+# zlib
+cd zlib && CHOST=riscv32 CC=riscv32-unknown-linux-gnu-gcc AR=riscv32-unknown-linux-gnu-ar RANLIB=riscv32-unknown-linux-gnu-ranlib ./configure  --prefix=$prefix
+
+make && make install
+
+cd -
+
+# libpng
+cd libpng && ./configure --host=riscv32-unknown-linux-gnu --prefix=$prefix
+
+make && make install
+
+cd -
+
+# freetype2
+cd freetype2 && ./autogen.sh && ./configure --host=riscv32-unknown-linux-gnu --prefix=$prefix --with-brotli=no --with-harfbuzz=no --with-bzip2=no
+
+make && make install
+
+cd -
+
+# json-c
+cd json-c && ./autogen.sh &&  ./configure --host=riscv32-unknown-linux-gnu --prefix=$prefix
+
+make && make install
+
+cd -
+
+# fontconfig
+cd fontconfig && PKG_CONFIG_PATH=$prefix/lib/pkgconfig ./autogen.sh --host=riscv32-unknown-linux-gnu --prefix=$prefix
+
+make && make install
+
+cd -
+
+# alsa-lib
+
+cd alsa-lib && libtoolize --force --copy --automake && aclocal && autoheader && automake --foreign --copy --add-missing && autoconf && ./configure --host=riscv32-unknown-linux-gnu --prefix=$prefix
+
+make && make install
+
+cd -
+
+# util-linux
+cd util-linux && ./autogen.sh && ./configure --host=riscv32-unknown-linux-gnu --prefix=$prefix --disable-all-programs --enable-libuuid
+
+make && make install
+
+cd -
+
+# xorg
+cd xorg && CONFFLAGS="--host=riscv32-unknown-linux-gnu --disable-malloc0returnsnull" ./util/modular/build.sh --modfile ./xorg_modules --clone $prefix
+
+echo "Success. exit"
+```
