@@ -78,6 +78,7 @@ cd -
 
 # libexpat
 cd libexpat/expat && ./buildconf.sh &&./configure --host=riscv32-unknown-linux-gnu --prefix=$prefix
+
 make && make install
 
 cd -
