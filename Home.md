@@ -1,16 +1,21 @@
 # OpenJDK-RISCV
 **Welcome to openjdk-riscv wiki**
 
-这是一个正在进行的项目，旨在为OpenJDK开发RISC-V后端。
-- BishengJDK 团队在11月16日开源了他们 RV64G 后端。BishengJDK 是基于 OpenJDK 的Arm64优化定制项目，由华为工程师维护，目前开源托管在 openEuler 项目下。
+这是一个正在进行的项目，旨在为OpenJDK开发RISC-V后端，核心是RV64G/RV32G后端的移植、测试以及Upstream。
 
-  官方仓库: https://gitee.com/openeuler/bishengjdk-11/tree/risc-v
+- RV64G后端
 
-  也可以访问github上的镜像: https://github.com/isrc-cas/bishengjdk-11-mirror
+BishengJDK 团队在11月16日开源了RV64G后端，托管在 openEuler 项目下，主要由华为的工程师在维护。目前，BishengJDK 已经完成了RV64G的模版解释器和C1/C2的支持，正在进行B扩展和V扩展的支持。
 
-- 此repo主要致力于RV32G的移植工作，并且为OpenJDK for RISC-V的upstream以及QEMU/实机测试提供支持。
+  [BishengJDK官方仓库](https://gitee.com/openeuler/bishengjdk-11/tree/risc-v)    [BishengJDK github镜像](https://github.com/isrc-cas/bishengjdk-11-mirror)
 
-供参考：[RISC-V ISA规范](https://riscv.org/specifications/)，以及[RISC-V标准ABI](https://github.com/riscv/riscv-elf-psabi-doc/)。
+- RV32G后端
+
+本repo将负责项目中RV32G的移植。
+
+- 测试与Upstream
+
+本项目还将为OpenJDK提供RISC-V后端（RV64G/RV32G）的QEMU/实机测试提供支持和Upstream。
 
 ## 入门
 
@@ -28,5 +33,7 @@
 
 ## 相关资源
 
-- 知乎-“Java on RISC-V” 专栏：https://www.zhihu.com/column/c_1287750038518161408
-- bilibili-PLCT实验室OpenJDK相关公开报告：https://space.bilibili.com/296494084/video?keyword=openjdk
+1. [RISC-V ISA规范](https://riscv.org/specifications/)
+2. [RISC-V标准ABI](https://github.com/riscv/riscv-elf-psabi-doc/)
+3. [知乎-“Java on RISC-V” 专栏](https://www.zhihu.com/column/c_1287750038518161408)
+4. [bilibili-PLCT实验室OpenJDK相关公开报告](https://space.bilibili.com/296494084/video?keyword=openjdk)
