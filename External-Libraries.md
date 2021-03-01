@@ -27,7 +27,7 @@ git clone --depth=1 https://github.com/madler/zlib
 
 git clone --depth=1 https://github.com/glennrp/libpng
 
-git clone --depth=1 https://git.savannah.nongnu.org/git/freetype/freetype2.git
+wget https://download.savannah.gnu.org/releases/freetype/freetype-2.10.4.tar.gz && tar -xzvf freetype-2.10.4.tar.gz && mv freetype-2.10.4 freetype2 && rm -f freetype-2.10.4.tar.gz
 
 git clone -b json-c-0.13 --depth=1 https://github.com/json-c/json-c
 
@@ -36,8 +36,6 @@ git clone --depth=1 https://gitlab.freedesktop.org/fontconfig/fontconfig
 git clone --depth=1 https://github.com/alsa-project/alsa-lib
 
 git clone --depth=1 https://github.com/karelzak/util-linux
-
-wget https://download.savannah.gnu.org/releases/freetype/freetype-2.10.4.tar.gz && tar -xzvf freetype-2.10.4.tar.gz && mv freetype-2.10.4 freetype2 && rm -f freetype-2.10.4.tar.gz
 
 mkdir xorg && cd xorg && wget https://raw.githubusercontent.com/azul-research/jdk-riscv/riscv/dev-riscv/toolchain/xorg_modules && git clone --depth=1 git://anongit.freedesktop.org/git/xorg/util/modular util/modular
 
