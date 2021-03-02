@@ -10,6 +10,28 @@
 - libpthread-stubs
 - libffi
 - X11
+  - xproto
+  - xtrans
+  - xextproto
+  - renderproto
+  - xcb-proto
+  - fixesproto
+  - kbproto
+  - recordproto
+  - inputproto
+  - xorgproto
+  - libICE
+  - libSM
+  - libXau
+  - libXcb
+  - libX11
+  - libXt
+  - libXfixes
+  - libXrender
+  - libXext
+  - libXi
+  - libXtst
+  - libXrandr
 
 ### 执行下述脚本进行下载：
 ```
