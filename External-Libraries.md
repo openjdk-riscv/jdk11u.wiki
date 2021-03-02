@@ -71,7 +71,7 @@ cd -
 # cups
 cd cups && ./configure --host=riscv32-unknown-linux-gnu --disable-ssl --disable-gssapi --disable-avahi --disable-libusb --disable-dbus --disable-systemd
 
-make CFLAGS="-Wno-error=sign-conversion" CXXFLAGS="-Wno-error=sign-conversion" && make install DSTROOT=$sysroot
+make CFLAGS="-Wno-error=sign-conversion -Wno-error=format-truncation" CXXFLAGS="-Wno-error=sign-conversion -Wno-error=format-truncation" && make install DSTROOT=$sysroot
 
 cd -
 
@@ -118,7 +118,6 @@ make && make install
 cd -
 
 # alsa-lib
-
 cd alsa-lib && libtoolize --force --copy --automake && aclocal && autoheader && automake --foreign --copy --add-missing && autoconf && ./configure --host=riscv32-unknown-linux-gnu --prefix=$prefix
 
 make && make install
