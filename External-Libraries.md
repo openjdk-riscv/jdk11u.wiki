@@ -59,7 +59,7 @@ git clone --depth=1 https://github.com/alsa-project/alsa-lib
 
 git clone --depth=1 https://github.com/karelzak/util-linux
 
-mkdir xorg && cd xorg && wget https://raw.githubusercontent.com/azul-research/jdk-riscv/riscv/dev-riscv/toolchain/xorg_modules && git clone --depth=1 git://anongit.freedesktop.org/git/xorg/util/modular util/modular
+mkdir xorg && cd xorg && wget https://gitee.com/zdlgv5/jdk-riscv/raw/riscv/dev-riscv/toolchain/xorg_modules && git clone --depth=1 git://anongit.freedesktop.org/git/xorg/util/modular util/modular
 
 cd ..
 ```
@@ -150,7 +150,7 @@ cd -
 # util-linux
 cd util-linux && ./autogen.sh && ./configure --host=riscv32-unknown-linux-gnu --prefix=$prefix --disable-all-programs --enable-libuuid
 
-make && make install
+make && make install || true
 
 cd -
 
