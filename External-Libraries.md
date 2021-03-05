@@ -33,11 +33,11 @@
   - libXtst
   - libXrandr
 
-### 执行下述脚本进行下载：
+### 进入到工具链安装目录`/path/to/riscv32`，执行下述脚本进行下载：
 ```
 #!/bin/bash
 
-mkdir build && cd build 
+mkdir build_ext_libs_riscv32 && cd build_ext_libs_riscv32
 
 git clone --depth=1 https://github.com/libffi/libffi
 
@@ -63,7 +63,7 @@ mkdir xorg && cd xorg && wget https://gitee.com/zdlgv5/jdk-riscv/raw/riscv/dev-r
 
 cd ..
 ```
-### 之后保存下述脚本为`build_ext_libs_32.sh`，执行脚本时输入工具链的路径作为参数：
+### 之后在`/path/to/riscv32`目录下保存下述脚本为`build_ext_libs_32.sh`，执行脚本时输入工具链的路径作为参数：
 运行脚本 `sh build_ext_libs_32.sh /path/to/riscv32`（注意这里不需要配置到`/path/to/riscv32/bin`目录，且`/path/to/riscv32`后不能带有/，脚本会自动配置环境变量$PATH），以安装相关依赖库的RV32G版本。
 ```
 #!/bin/bash
@@ -83,7 +83,6 @@ export PATH=$riscvpath/bin:$PATH
 export sysroot=$riscvpath/sysroot
 export prefix=$sysroot/usr
 
-cd build
 # libffi
 cd libffi && ./autogen.sh && ./configure --host=riscv32-unknown-linux-gnu --prefix=$prefix 
 
