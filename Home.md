@@ -21,11 +21,13 @@ BishengJDK 团队在11月16日开源了RV64G后端，托管在 openEuler 项目�
 
 - [交叉编译RV32G的OpenJDK11(ZERO)](https://zhuanlan.zhihu.com/p/344502147)
 - [编译JDK所需额外库的安装脚本](External-Libraries)
+- [编译配置简介](Configure-Guide)
 
 ## 项目管理
 
 - [路线图](Project-Roadmap)
 - [测试状态](Testing-Status)
+- [使用SPECjvm2008进行基准测试](SPECjvm2008-Benchmark)
 
 ## 社区活动
 
