@@ -191,7 +191,7 @@ Score on derby: 788.65 ops/m
 
 ##### 手动生成测试结果
 
-如果某些终端软件不支持X11或因为缺少图形相关软件包而导致在`SPECjvm2008.<num>`目录下只生成有效的`SPECjvm2008.<num>.raw`文件，可以在其他主机或者其他终端中手动生成html等图形化测试结果，只需要在运行`java -jar SPECjvm2008.jar`时后加`--reporter <file name>`，其中`file name`要指定为SPECjvm2008.<num>.raw文件。
+如果某些终端软件不支持X11或因为缺少图形相关软件包而导致在`SPECjvm2008.<num>`目录下只生成有效的`SPECjvm2008.<num>.raw`文件，可以在其他主机或者其他终端中手动生成html等图形化测试结果，只需要在运行`java -jar SPECjvm2008.jar`时后加`--reporter <file name>`，其中`file name`要指定为`SPECjvm2008.<num>.raw`文件。
 
 进入到`SPECjvm2008`并执行：
 
