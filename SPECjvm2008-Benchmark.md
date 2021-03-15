@@ -182,12 +182,12 @@ Score on derby: 788.65 ops/m
 
 目录下包含以下内容：
 
-- images
-- SPECjvm2008.<num>.raw
-- SPECjvm2008.<num>.html 
-- SPECjvm2008.<num>.txt 
-- SPECjvm2008.<num>.sub 
-- SPECjvm2008.<num>.summary 
+- `images`
+- `SPECjvm2008.<num>.raw`
+- `SPECjvm2008.<num>.html`
+- `SPECjvm2008.<num>.txt`
+- `SPECjvm2008.<num>.sub`
+- `SPECjvm2008.<num>.summary`
 
 ##### 手动生成测试结果
 
