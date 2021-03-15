@@ -51,4 +51,4 @@ bash configure \
 --prefix=$PWD/fastdebug_32_core
 ```
 
-之后便可以在`fastdebug_32_core/jvm/openjdk-<num>-internal`
+之后便可以在`fastdebug_32_core/jvm/openjdk-<ver>-internal`目录下找到构建完成的JDK镜像。
