@@ -49,7 +49,7 @@
 
 
 
-### 安装SPECjvm2008
+### 下载及安装SPECjvm2008
 
 ##### 下载
 
@@ -57,7 +57,21 @@
 $ wget ftp://ftp.spec.org/dist/osg/java/SPECjvm2008_1_01_setup.jar
 ```
 
-##### 安装
+##### 安装JDK
+
+安装SPECjvm2008前需要安装本机架构版本的JDK，可以使用apt来进行安装
+
+```
+$ sudo apt install openjdk-11-jdk 
+```
+
+或者使用之前交叉编译时使用的bootjdk
+
+```
+$ export PATH=/path/to/jdk-10/bin:$PATH
+```
+
+##### 安装SPECjvm2008
 
 ```
 $ java -jar SPECjvm2008_1_01_setup.jar -i console
@@ -67,11 +81,11 @@ $ /path/to/SPECjvm2008
 # 之后按提示输入回车以及Y,显示'Congratulations. SPECjvm2008 has been successfully installed to: xxx'后表示安装成功，输入回车退出安装程序
 ```
 
-
-
 ### 运行SPECjvm2008的benchmark
 
-##### 方法一 执行自带脚本
+如果要使用QEMU用户模式来对构建的RISCV32 JDK进行测试，需要使用脚本包裹相关的二进制文件，请参考 [Run-or-debug-with-QEMU-user-mode](https://github.com/openjdk-riscv/jdk11u/wiki/Run-or-debug-with-QEMU-user-mode)
+
+##### 方法一 执行自带脚本（不推荐）
 
 首先需要配置环境
 
@@ -96,28 +110,19 @@ $ run-specjvm.sh startup.helloworld
 
 这种方法需要配置相关变量并且不能灵活使用JVM或者其本身所支持的参数，所以我们通常选择第二种方法
 
-##### 方法二 直接执行安装目录下的jar包（推荐）
+##### 方法二 直接执行安装目录下的jar包（JDK9及以上版本运行推荐）
 
-不需要配置环境，在SPECjvm2008目录下执行：
-
-```
-$ cd SPECjvm2008
-$ /path/to/jdk/java -jar SPECjvm2008.jar
-```
-
-测试单个case：
-
-```
-$ /path/to/jdk/java -jar SPECjvm2008.jar startup.helloworld
-```
-
-##### JDK9及以上版本运行
-
-由于软件所内置的编译器版本较低，在运行某些case时可能会出现假死问题，例如：
+由于SPECjvm2008所内置的编译器版本较低，在运行某些case时可能会出现假死问题，例如：
 
 ```text
 警告：spec.benchmarks.compiler.SpecFileManager$CachedFileObject@4fb64261: 主版本 52 比 51 新，此编译器支持最新的主版本。
 建议升级此编译器。
+```
+
+或者提示javac版本检查失败：
+
+```
+The javac version test in check failed
 ```
 
 所以我们通常在进行验证测试，而不是要提交结果的时候可以添加一下三个参数，以保证测试的顺利进行：
@@ -127,6 +132,12 @@ $ /path/to/jdk/java -jar SPECjvm2008.jar startup.helloworld
 | -coe    | --continueOnError     | specjvm.continue.on.error       | Continue to run suite, even if one test fails.   |
 | -ict    | --ignoreCheckTest     | specjvm.run.initial.check       | Do not run check benchmark.                      |
 | -ikv    | --ignoreKitValidation | specjvm.run.checksum.validation | Do not run checksum validition of benchmark kit. |
+
+测试单个case：
+
+```
+$ /path/to/jdk/java -jar SPECjvm2008.jar -ikv -ict -coe startup.helloworld
+```
 
 执行完整的测试并记录日志，例：
 
@@ -143,6 +154,8 @@ $ /path/to/jdk/java -jar SPECjvm2008.jar -ikv -ict -coe 2>&1 > SPECjvm2008.log
 - `-wt/--warmuptime	`表示预热时间多长。时间格式与迭代时间相同。
 
 - `-ops/--operations	`表示每次迭代将包含多少个操作。这将是固定的工作量，并且迭代时间将被忽略。
+
+### 
 
 ### 测试结果分析
 
