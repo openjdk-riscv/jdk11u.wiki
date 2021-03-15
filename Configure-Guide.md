@@ -41,7 +41,7 @@ $ bash configure \
 bash configure \
 --openjdk-target=riscv32-unknown-linux-gnu \
 --disable-warnings-as-errors \
---with-sysroot=/home/zhangdingli/riscv32_glibc232/riscv32/sysroot \
+--with-sysroot=/path/to/riscv32/sysroot \
 --x-includes=/path/to/riscv32/sysroot/usr/include \
 --x-libraries=/path/to/riscv32/sysroot/usr/lib \
 --with-boot-jdk=/path/to/jdk-10 \
@@ -51,3 +51,4 @@ bash configure \
 --prefix=$PWD/fastdebug_32_core
 ```
 
+之后便可以在`fastdebug_32_core/jvm/openjdk-<num>-internal`
