@@ -10,7 +10,7 @@
 
 -[交叉编译OpenJDK11 for RV32G（ZERO VM）](https://zhuanlan.zhihu.com/p/344502147)
 
--[移植过程中的编译文档]()
+-[移植过程中的编译文档](Configure-Guide)
 
 #### 2. 为OpenJDK11增加RV32G的构建系统支持
 
