@@ -12,6 +12,8 @@ BishengJDK 团队在11月16日开源了RV64G后端，托管在 openEuler 项目�
 - RV32G后端
 
 本repo将负责项目中RV32G的移植。
+RV32G的移植，基于OpenJDK的jdk-11.0.9-ga tag（commit 4611607d73fcce33bbaf282dde5406970a460293）。
+移植进行中的代码在rv32g-dev分支上进行提交。
 
 - 测试与Upstream
 
