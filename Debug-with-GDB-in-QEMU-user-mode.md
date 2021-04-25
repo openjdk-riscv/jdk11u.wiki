@@ -118,7 +118,6 @@ __pthread_clockjoin_ex (threadid=1057465360, thread_return=thread_return@entry=0
 Continuing.
 ```
 
-之后便可以继续调试了：
-
+之后便可以正常调试了。
 
 
