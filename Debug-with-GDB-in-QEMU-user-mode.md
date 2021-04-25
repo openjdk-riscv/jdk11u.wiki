@@ -40,7 +40,7 @@ Reading symbols from ./java...
 (gdb)
 ```
 
-接下来在GDB中连接调试端口（最开始步骤中-g后的参数即为端口号）：
+接下来在GDB中连接调试端口（最开始步骤中`-g`后的参数即为端口号）：
 
 ```
 (gdb) target remote localhost:33334
