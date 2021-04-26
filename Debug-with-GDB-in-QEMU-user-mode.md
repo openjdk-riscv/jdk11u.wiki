@@ -8,8 +8,7 @@
 
 ```
 $ cd /path/to/jvm/openjdk-11.0.9-internal/bin
-$ /path/to/qemu/bin/qemu-riscv32 -L  
-$ /path/to/riscv32/sysroot -g 33334 ./java -version &
+$ /path/to/qemu/bin/qemu-riscv32 -L /path/to/riscv32/sysroot -g 33334 ./java -version &
 ```
 
 接着运行工具链中的GDB:
