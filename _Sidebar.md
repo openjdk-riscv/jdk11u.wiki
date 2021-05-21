@@ -10,6 +10,6 @@
   - [测试状态](Testing-Status)
   - [使用SPECjvm2008进行基准测试](SPECjvm2008-Benchmark)
 - 技术文章
-  - [32位下lui/auipc和addi结合加载立即数时的补值问题](https://github.com/openjdk-riscv/jdk11u/issues/140)
+  - [32位下lui/auipc和addi结合加载立即数时的补值问题](https://zhuanlan.zhihu.com/p/374235855)
 - 社区活动
   - [参加开发者会议](https://github.com/cnrv/RISCV-East-Asia-Biweekly-Sync)
