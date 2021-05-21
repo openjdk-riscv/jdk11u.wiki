@@ -33,6 +33,9 @@ RV32G的移植，基于OpenJDK的jdk-11.0.9-ga tag（commit 4611607d73fcce33bbaf
 - [测试状态](Testing-Status)
 - [使用SPECjvm2008进行基准测试](SPECjvm2008-Benchmark)
 
+## 技术文章
+  - [32位下lui/auipc和addi结合加载立即数时的补值问题](https://github.com/openjdk-riscv/jdk11u/issues/140)
+
 ## 社区活动
 
 - 参加我们每两周一次的开发人员[Zoom Meeting](https://github.com/cnrv/RISCV-East-Asia-Biweekly-Sync)（与东亚时区RISCV双周会合并在一起）
