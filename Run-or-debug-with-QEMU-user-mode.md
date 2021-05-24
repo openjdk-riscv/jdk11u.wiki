@@ -94,7 +94,7 @@ do
 done
 ```
 
-将脚本中的 `sysroot`、`QEMU` 以及 `JAVA_HOME`分别修改为具体的目录，随后保存（存储路径无要求）为`prepare.sh`。
+将脚本中的 `sysroot`、`QEMU` 以及 `JAVA_HOME(此处为编译构建生成的的JDK镜像，非源码或者bootJDK)`分别修改为具体的目录，随后保存（存储路径无要求）为`prepare.sh`。
 
 赋权并执行脚本：
 
@@ -103,15 +103,16 @@ $ chmod +x prepare.sh
 $ bash prepare.sh 
 ```
 
-之后需要把工具链`/path/to/riscv32/sysroot/lib`目录下的`ld-linux-riscv32-ilp32d.so.1`创建软链接到`/lib`目录下：
+在`/path/to/jdk/bin`目录下生成新的可执行文件并且看到对应的`*-bak`后即为包裹成功，之后需要把工具链`/path/to/riscv32/sysroot/lib`目录下的`ld-linux-riscv32-ilp32d.so.1`创建软链接到`/lib`目录下：
 
 ```
 sudo ln -s /path/to/riscv32/sysroot/lib/ld-linux-riscv32-ilp32d.so.1 /lib/ld-linux-riscv32-ilp32d.so.1
 ```
 
-至此`/path/to/jdk/bin/java -version`可以直接运行无需在命令行中配置`qemu`及`sysroot`，运行SPECjvm2008也可以顺利PASS：
+至此`/path/to/jdk/bin/java -version`可以直接运行无需在命令行中配置`qemu`及`sysroot`，[运行SPECjvm2008](https://github.com/openjdk-riscv/jdk11u/wiki/SPECjvm2008-Benchmark)也可以顺利PASS：
 
 ```
+# 先进入到SPECjvm2008目录下
 $ cd /path/to/SPECjvm2008
 $ /path/to/jdk/bin/java -jar SPECjvm2008.jar -ikv -ict -coe startup.helloworld
 
