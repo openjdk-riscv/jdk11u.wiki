@@ -52,3 +52,5 @@ bash configure \
 ```
 
 之后执行`make -j && make install`便可以在`fastdebug_32_core/jvm/openjdk-<ver>-internal`目录下找到构建完成的JDK镜像。
+
+另外我们目前的debug级别fastdbug，是含有一些编译优化的，如果需要更多的调试信息或者查看fastdebug级别下被优化的变量，可以使用slowdebug进行编译，即修改参数`--with-debug-level=fastdebug`为`--with-debug-level=slowdebug`。
