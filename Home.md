@@ -35,6 +35,7 @@ RV32G的移植，基于OpenJDK的jdk-11.0.9-ga tag（commit 4611607d73fcce33bbaf
 
 ## 技术文章
   - [32位下lui/auipc和addi结合加载立即数时的补值问题](https://zhuanlan.zhihu.com/p/374235855)
+  - [RV32I控制转移指令的偏移量计算问题](https://zhuanlan.zhihu.com/p/377200438)
 
 ## 社区活动
 
