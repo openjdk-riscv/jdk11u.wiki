@@ -309,13 +309,3 @@ openjdk version "11.0.9-internal" 2020-10-20
 OpenJDK Runtime Environment (build 11.0.9-internal+0-adhoc.dingli.jdk11u)
 OpenJDK Zero VM (build 11.0.9-internal+0-adhoc.dingli.jdk11u, interpreted mode)
 ```
-
-
-
-参考链接：
-
-https://zhuanlan.zhihu.com/p/258394849
-
-https://www.qemu.org/docs/master/user/main.html
-
-https://github.com/openjdk/jdk11u/blob/master/doc/building.md
