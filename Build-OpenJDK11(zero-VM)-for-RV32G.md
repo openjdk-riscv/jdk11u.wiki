@@ -136,7 +136,7 @@ Copyright (c) 2003-2020 Fabrice Bellard and the QEMU Project developers
 
 - X11
 
-- - xproto
+  - xproto
   - xtrans
   - xextproto
   - renderproto
