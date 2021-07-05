@@ -281,10 +281,10 @@ Linux linux-ubuntu-1804-01 5.4.0-050400-generic #201911242031 SMP Mon Nov 25 01:
 获取kernel的安装包：
 
 ```
-$ wget linux-headers-5.4.0-050400_5.4.0-050400.201911242031_all.deb
-$ wget linux-headers-5.4.0-050400-generic_5.4.0-050400.201911242031_amd64.deb
-$ wget linux-image-unsigned-5.4.0-050400-generic_5.4.0-050400.201911242031_amd64.deb
-$ wget linux-modules-5.4.0-050400-generic_5.4.0-050400.201911242031_amd64.deb
+$ wget https://kernel.ubuntu.com/~kernel-ppa/mainline/v5.4/linux-headers-5.4.0-050400_5.4.0-050400.201911242031_all.deb
+$ wget https://kernel.ubuntu.com/~kernel-ppa/mainline/v5.4/linux-headers-5.4.0-050400-generic_5.4.0-050400.201911242031_amd64.deb
+$ wget https://kernel.ubuntu.com/~kernel-ppa/mainline/v5.4/linux-image-unsigned-5.4.0-050400-generic_5.4.0-050400.201911242031_amd64.deb
+$ wget https://kernel.ubuntu.com/~kernel-ppa/mainline/v5.4/linux-modules-5.4.0-050400-generic_5.4.0-050400.201911242031_amd64.deb
 ```
 
 安装并重启：
