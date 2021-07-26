@@ -59,7 +59,7 @@ git clone --depth=1 https://github.com/alsa-project/alsa-lib
 
 git clone --depth=1 https://github.com/karelzak/util-linux
 
-mkdir xorg && cd xorg && wget https://gitee.com/zdlgv5/jdk-riscv/raw/riscv/dev-riscv/toolchain/xorg_modules && git clone --depth=1 -b riscv32 https://gitee.com/zdlgv5/xorg-util-modular.git util/modular
+mkdir xorg && cd xorg && wget https://gitee.com/DingliZhang/jdk-riscv/raw/riscv/dev-riscv/toolchain/xorg_modules && git clone --depth=1 -b riscv32 https://gitee.com/DingliZhang/xorg-util-modular.git util/modular
 
 cd ..
 ```
