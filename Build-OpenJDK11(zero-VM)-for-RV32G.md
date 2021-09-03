@@ -161,7 +161,7 @@ Copyright (c) 2003-2020 Fabrice Bellard and the QEMU Project developers
 
 **方案一 自动构建脚本**
 
-[https://github.com/openjdk-riscv/jdk11u/wiki/External-Librariesgithub.com](https://link.zhihu.com/?target=https%3A//github.com/openjdk-riscv/jdk11u/wiki/External-Libraries)
+[编译JDK所需额外库的安装脚本](External-Libraries)
 
 直接执行上述构建脚本即可
 
