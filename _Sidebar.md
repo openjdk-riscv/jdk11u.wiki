@@ -5,6 +5,7 @@
   - [编译配置简介](Configure-Guide)
   - [使用QEMU用户模式执行Java二进制文件及调试](Run-or-debug-with-QEMU-user-mode)
   - [使用GDB在QEMU用户模式中进行远程调试](Debug-with-GDB-in-QEMU-user-mode)
+  - [使用vscode对openjdk-riscv进行调试](Debug-openjdk-riscv-with-vscode)
 - 项目管理
   - [路线图](Project-Roadmap)
   - [测试状态](Testing-Status)
