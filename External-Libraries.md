@@ -68,8 +68,7 @@ cd ..
 mkdir xorg && cd xorg && wget https://gitee.com/DingliZhang/jdk-riscv/raw/riscv/dev-riscv/toolchain/xorg_modules && git clone --depth=1 -b riscv32 https://gitee.com/DingliZhang/xorg-util-modular.git util/modular
 ```
 
-之后在`/path/to/riscv32/build_ext_libs_riscv32`目录下保存下述脚本为`build_ext_libs_32.sh`，执行脚本时输入工具链的路径作为参数：
-运行脚本 `sh build_ext_libs_32.sh /path/to/riscv32`（注意这里不需要配置到`/path/to/riscv32/bin`目录，且`/path/to/riscv32`后不能带有/，脚本会自动配置环境变量$PATH），以安装相关依赖库的RV32G版本。
+之后在`/path/to/riscv32/build_ext_libs_riscv32`目录下保存下述脚本为`build_ext_libs_32.sh`：
 ```
 #!/bin/bash
 
@@ -163,3 +162,8 @@ cd xorg && CONFFLAGS="--host=riscv32-unknown-linux-gnu --disable-malloc0returnsn
 
 echo "Success. exit"
 ```
+随后执行脚本时输入工具链的路径作为参数：
+```
+sh build_ext_libs_32.sh /path/to/riscv32
+```
+注意这里不需要配置到`/path/to/riscv32/bin`目录，且`/path/to/riscv32`后不能带有`/`，脚本会自动配置环境变量$PATH，以安装相关依赖库的RV32G版本。
