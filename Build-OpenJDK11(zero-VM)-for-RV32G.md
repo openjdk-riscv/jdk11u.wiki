@@ -74,7 +74,7 @@ $ echo -e '\nexport PATH="/path/to/riscv32/bin:$PATH"' >> ~/.bashrc
 $ source ~/.bashrc
 ```
 
-**\（不推荐\）**或者也可以直接执行`export`命令，但是要注意重启或新开终端后需要再次执行：
+**（不推荐）** 或者也可以直接执行`export`命令，但是要注意重启或新开终端后需要再次执行：
 
 ```text
 $ export PATH="/path/to/riscv32/bin:$PATH"
