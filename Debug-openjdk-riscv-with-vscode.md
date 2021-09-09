@@ -59,13 +59,13 @@ https://github.com/openjdk-riscv/jdk11u/wiki/Debug-with-GDB-in-QEMU-user-mode
 
 目前进展，可以在linux vscode进行调试。效果如下：
 
-1.启动debug，并调试main.c
+示例1，调试main.c
 
 ![image](https://user-images.githubusercontent.com/16839929/132441814-b3d87b02-11aa-4a05-8a27-5f587107dafd.png)
 
 
 
-调试bytecodes.cpp
+示例2，调试bytecodes.cpp
 
 1.启动debug，并切换到第二个执行线程
 <img width="1356" alt="image-20210908181333463" src="https://user-images.githubusercontent.com/16839929/132493718-6b3a4c53-ebc7-4cfd-94e9-da759e699e95.png">
