@@ -1,4 +1,4 @@
-### 在编译之前我们还需要安装一些额外的库的riscv版本，列表如下：
+在编译之前我们还需要安装一些额外的库的riscv版本，列表如下：
 - ALSA
 - CUPS
 - LIBPNG
@@ -33,7 +33,7 @@
   - libXtst
   - libXrandr
 
-### 进入到工具链安装目录`/path/to/riscv32`，执行下述脚本进行下载：
+进入到工具链安装目录`/path/to/riscv32`，执行下述脚本进行下载：
 ```
 #!/bin/bash
 
@@ -63,7 +63,7 @@ mkdir xorg && cd xorg && wget https://raw.githubusercontent.com/openjdk-riscv/xo
 
 cd ..
 ```
-### 之后在`/path/to/riscv32/build_ext_libs_riscv32`目录下保存下述脚本为`build_ext_libs_32.sh`，执行脚本时输入工具链的路径作为参数：
+之后在`/path/to/riscv32/build_ext_libs_riscv32`目录下保存下述脚本为`build_ext_libs_32.sh`，执行脚本时输入工具链的路径作为参数：
 运行脚本 `sh build_ext_libs_32.sh /path/to/riscv32`（注意这里不需要配置到`/path/to/riscv32/bin`目录，且`/path/to/riscv32`后不能带有/，脚本会自动配置环境变量$PATH），以安装相关依赖库的RV32G版本。
 ```
 #!/bin/bash
