@@ -22,7 +22,7 @@ openjdk-riscv需要使用QEMU进行启动，并需要rv32相关的工具链，�
 
 #### 步骤如下：
 ##### 1. 安装remote-ssh插件
-![image](https://user-images.githubusercontent.com/16839929/133020861-3393f248-1b20-4f66-b63e-6379b0955856.png)
+![image](https://user-images.githubusercontent.com/16839929/133031595-6d1a1d02-548c-4e28-96d8-8ad85f26c0ee.png)
 ##### 2. 为remote-ssh 配置远程连接IP，端口，用户名，密码等信息（这里没有设置，因为使用的ssh秘钥登录）
 ![image](https://user-images.githubusercontent.com/16839929/133030575-7081499a-f6af-43fd-b08d-08d28bd7772a.png)
 ##### 3. 打开远程服务上的openjdk项目
