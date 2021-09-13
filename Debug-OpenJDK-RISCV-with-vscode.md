@@ -24,7 +24,7 @@ openjdk-riscv需要使用QEMU进行启动，并需要rv32相关的工具链，�
 ##### 1. 安装remote-ssh插件
 ![image](https://user-images.githubusercontent.com/16839929/133020861-3393f248-1b20-4f66-b63e-6379b0955856.png)
 ##### 2. 为remote-ssh 配置远程连接IP，端口，用户名，密码等信息（这里没有设置，因为使用的ssh秘钥登录）
-![image](https://user-images.githubusercontent.com/16839929/133020966-1ef70978-a442-4b7b-9c2b-b6d51c9e721f.png)
+![image](https://user-images.githubusercontent.com/16839929/133030575-7081499a-f6af-43fd-b08d-08d28bd7772a.png)
 ##### 3. 打开远程服务上的openjdk项目
 ![image](https://user-images.githubusercontent.com/16839929/133021054-d574eae0-4010-452b-9a78-64cf80f593a3.png)
 ##### 4. 为远程项目安装C/C++插件，便于使用GDB调试
@@ -74,6 +74,9 @@ openjdk-riscv需要使用QEMU进行启动，并需要rv32相关的工具链，�
 ```
 
 ##### 7. 在QEMU上启动openjdk后，即可使用`vscode`的调试功能
+启动方法：F5或者点击左侧debug图标，根据需要进行单步调试或者切换线程调试。
+
+切换线程：切换进程如果不能鼠标左键点击左边进程栏的进程进行切换时，可以在命令行下输入命令`-exec t 2`进行切换。
 
 ##### 效果如下:
 
@@ -90,8 +93,4 @@ openjdk-riscv需要使用QEMU进行启动，并需要rv32相关的工具链，�
 
 2.进行 bytecodes.cpp 调试
 <img width="1358" alt="image-20210908181517388" src="https://user-images.githubusercontent.com/16839929/132493780-09cb6e7f-da72-4e0e-8477-214ec26f2ea2.png">
-
-
-
-##### 注意：切换进程如果不能鼠标左键点击左边进程栏的进程进行切换时，可以在命令行下输入命令`-exec t 2`进行切换。
 
