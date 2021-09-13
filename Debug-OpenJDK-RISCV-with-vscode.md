@@ -21,7 +21,7 @@ https://github.com/openjdk-riscv/jdk11u/wiki/Debug-with-GDB-in-QEMU-user-mode
 openjdk-riscv需要使用QEMU进行启动，并需要rv32相关的工具链，考虑到本地机器性能方面，我们选择将项目放在远程服务器，通过使用本地的`vscode`的`remote-ssh`功能，在远程服务器上进行开发编译及调试。
 
 #### 步骤如下：
-##### 1. 安装emote-ssh插件
+##### 1. 安装remote-ssh插件
 ![image](https://user-images.githubusercontent.com/16839929/133020861-3393f248-1b20-4f66-b63e-6379b0955856.png)
 ##### 2. 为remote-ssh 配置远程连接IP，端口，用户名，密码等信息（这里没有设置，因为使用的ssh秘钥登录）
 ![image](https://user-images.githubusercontent.com/16839929/133020966-1ef70978-a442-4b7b-9c2b-b6d51c9e721f.png)
