@@ -5,6 +5,7 @@
   - [编译配置简介](Configure-Guide)
   - [使用QEMU用户模式执行Java二进制文件及调试](Run-or-debug-with-QEMU-user-mode)
   - [使用GDB在QEMU用户模式中进行远程调试](Debug-with-GDB-in-QEMU-user-mode)
+  - [使用 vscode 本地模式对 OpenJDK-RISCV 进行调试](Debug-openjdk-riscv-in-vscode-local-mode)
   - [使用vscode remote-ssh对OpenJDK-RISCV进行调试](Debug-openjdk-riscv-with-vscode)
   - [编译RV32G（OpenJDK 11）的hsdis](https://zhuanlan.zhihu.com/p/393535725)
 - 项目管理
