@@ -84,4 +84,6 @@ $ /path/to/qemu/bin/qemu-riscv32 -L /path/to/riscv32/sysroot -g 33334 ./java -ve
 
 1. 使用GDB进行调试参考： [使用GDB在QEMU用户模式中进行远程调试](https://github.com/openjdk-riscv/jdk11u/wiki/Run-or-debug-with-QEMU-user-mode) 
 
-2. 使用vscode remote-ssh参考：[使用vscode remote-ssh对OpenJDK-RISCV进行调试](
+2. 使用vscode remote-ssh参考：[使用vscode remote-ssh对OpenJDK-RISCV进行调试](https://github.com/openjdk-riscv/jdk11u/wiki/Debug-openjdk-riscv-with-vscode)
+
+
