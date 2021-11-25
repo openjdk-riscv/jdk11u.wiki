@@ -26,7 +26,8 @@ $ sudo apt install autoconf automake autotools-dev curl libmpc-dev libmpfr-dev l
                  python3 autopoint pkg-config zip unzip screen \
                  make libxext-dev libxrender-dev libxtst-dev \
                  libxt-dev libcups2-dev libfreetype6-dev \
-                 mercurial libasound2-dev cmake libfontconfig1-dev python3-pip
+                 mercurial libasound2-dev cmake libfontconfig1-dev python3-pip \
+                 gettext
 ```
 
 除此之外，额外依赖库还需要：
@@ -260,7 +261,7 @@ $ bash configure \
 --with-jvm-variants=zero \
 --with-jvm-interpreter=cpp \
 --prefix=$PWD/nodebug_32
-$ make -j && make install
+$ make JOBS=$(nproc) && make install
 ```
 
 完成后可以在当前目录下找到`nodebug_32/jvm/openjdk-11.0.9-internal`目录，即为构建好的镜像。
