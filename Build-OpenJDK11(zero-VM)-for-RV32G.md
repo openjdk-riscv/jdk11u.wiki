@@ -301,7 +301,7 @@ $ sudo reboot
 
 ```text
 $ cd nodebug_32/jvm/openjdk-11.0.9-internal/bin
-$ /path/to/qemu/bin/qemu-riscv32 -L /path/to/riscv32 ./java -version
+$ /path/to/qemu/bin/qemu-riscv32 -L /path/to/riscv32/sysroot ./java -version
 ```
 
 测试结果：
