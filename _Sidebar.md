@@ -15,5 +15,6 @@
 - 技术文章
   - [32位下lui/auipc和addi结合加载立即数时的补值问题](https://zhuanlan.zhihu.com/p/374235855)
   - [RV32I控制转移指令的偏移量计算问题](https://zhuanlan.zhihu.com/p/377200438)
+  - [OpenJDK for RISC-V移植过程中的bytecode问题](https://zhuanlan.zhihu.com/p/436539175)
 - 社区活动
   - [参加开发者会议](https://github.com/cnrv/RISCV-East-Asia-Biweekly-Sync)
