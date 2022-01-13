@@ -102,12 +102,6 @@ $ chmod +x prepare.sh
 $ bash prepare.sh 
 ```
 
-在`/path/to/jdk/bin`目录下生成新的可执行文件并且看到对应的`*-bak`后即为包裹成功，之后需要把工具链`/path/to/riscv32/sysroot/lib`目录下的`ld-linux-riscv32-ilp32d.so.1`创建软链接到`/lib`目录下：
-
-```
-sudo ln -s /path/to/riscv32/sysroot/lib/ld-linux-riscv32-ilp32d.so.1 /lib/ld-linux-riscv32-ilp32d.so.1
-```
-
 至此`/path/to/jdk/bin/java -version`可以直接运行无需在命令行中配置`qemu`及`sysroot`，[运行SPECjvm2008](https://github.com/openjdk-riscv/jdk11u/wiki/SPECjvm2008-Benchmark)也可以顺利PASS：
 
 ```
