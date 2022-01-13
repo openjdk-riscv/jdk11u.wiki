@@ -87,8 +87,7 @@ do
         mv $i ${i}-bak
         echo "#!/bin/sh" > ${i}
         echo "export JAVA_HOME=$JAVA_HOME" >> ${i}
-        echo "export LD_LIBRARY_PATH=$sysroot/usr/lib:$sysroot/lib" >> ${i}
-        echo "$QEMU \$JAVA_HOME/bin/${i}-bak \"\$@\"" >> ${i}
+        echo "$QEMU -L $sysroot \$JAVA_HOME/bin/${i}-bak \"\$@\"" >> ${i}
         chmod +x ${i}
     fi
 done
