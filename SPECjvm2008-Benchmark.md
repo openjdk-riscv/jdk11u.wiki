@@ -51,10 +51,10 @@
 
 ### 下载及安装SPECjvm2008
 
-##### 下载
+##### 下载地址
 
 ```
-$ wget ftp://ftp.spec.org/dist/osg/java/SPECjvm2008_1_01_setup.jar
+https://www.spec.org/jvm2008/
 ```
 
 ##### 安装JDK
