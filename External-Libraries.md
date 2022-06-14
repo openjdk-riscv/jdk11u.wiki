@@ -111,7 +111,7 @@ cd -
 # zlib
 cd zlib && CHOST=riscv32 CC=riscv32-unknown-linux-gnu-gcc AR=riscv32-unknown-linux-gnu-ar RANLIB=riscv32-unknown-linux-gnu-ranlib ./configure  --prefix=$prefix
 
-make && make install
+make CFLAGS=-fPIC && make install
 
 cd -
 
