@@ -39,25 +39,25 @@
 
 mkdir build_ext_libs_riscv32 && cd build_ext_libs_riscv32
 
-git clone --depth=1 https://github.com/libffi/libffi
+git clone https://github.com/libffi/libffi && cd libffi && git checkout 0f2dd3 && cd -
 
-git clone --depth=1 https://github.com/apple/cups
+git clone https://github.com/apple/cups && cd cups && git checkout 696f74 && cd -
 
-git clone --depth=1 https://github.com/libexpat/libexpat
+git clone https://github.com/libexpat/libexpat && cd libexpat && git checkout 08d29d && cd -
 
-git clone --depth=1 https://github.com/madler/zlib
+git clone -b v1.2.11 --depth=1 https://github.com/madler/zlib
 
-git clone --depth=1 https://github.com/glennrp/libpng
+git clone -b libpng16 --depth=1 https://github.com/glennrp/libpng
 
 wget https://download.savannah.gnu.org/releases/freetype/freetype-2.10.4.tar.gz && tar -xzvf freetype-2.10.4.tar.gz && mv freetype-2.10.4 freetype2 && rm -f freetype-2.10.4.tar.gz
 
 git clone -b json-c-0.13 --depth=1 https://github.com/json-c/json-c
 
-git clone --depth=1 https://gitlab.freedesktop.org/fontconfig/fontconfig
+git clone https://gitlab.freedesktop.org/fontconfig/fontconfig && cd fontconfig && git checkout be453b && cd -
 
-git clone --depth=1 https://github.com/alsa-project/alsa-lib
+git clone https://github.com/alsa-project/alsa-lib && cd alsa-lib && git checkout 7ffe3d && cd -
 
-git clone --depth=1 https://github.com/karelzak/util-linux
+git clone https://github.com/karelzak/util-linux && cd util-linux && git checkout fe56bc && cd -
 
 mkdir xorg && cd xorg && wget https://raw.githubusercontent.com/openjdk-riscv/xorg-util-modular/riscv32/xorg_modules && git clone --depth=1 -b riscv32 https://github.com/openjdk-riscv/xorg-util-modular util/modular
 
