@@ -4,30 +4,34 @@
 
 #### 0.编译环境
 
-本次实验基于 Ubuntu 18.04 LTS
+本次实验基于 Ubuntu 20.04 LTS
 
 ```text
 $ lsb_release -a
-No LSB modules are available.
-Distributor ID:	Ubuntu
-Description:	Ubuntu 18.04.5 LTS
-Release:	18.04
-Codename:	bionic
+LSB Version:    core-11.1.0ubuntu2-noarch:security-11.1.0ubuntu2-noarch
+Distributor ID: Ubuntu
+Description:    Ubuntu 20.04.3 LTS
+Release:        20.04
+Codename:       focal
 ```
 
 提前需要安装的工具链相关的软件如下：
 
 ```text
-$ sudo apt install autoconf automake autotools-dev curl libmpc-dev libmpfr-dev libgmp-dev \
-                 gawk build-essential bison flex texinfo gperf libtool patchutils bc \
-                 zlib1g-dev libexpat-dev git \
-                 libglib2.0-dev libfdt-dev libpixman-1-dev \
-                 libncurses5-dev libncursesw5-dev ninja-build \
-                 python3 autopoint pkg-config zip unzip screen \
-                 make libxext-dev libxrender-dev libxtst-dev \
-                 libxt-dev libcups2-dev libfreetype6-dev \
-                 mercurial libasound2-dev cmake libfontconfig1-dev python3-pip \
-                 gettext
+$ apt-get update -qq \
+	&& \
+	DEBIAN_FRONTEND=noninteractive \
+	apt install -y -qq --no-install-recommends \
+        autoconf automake autotools-dev curl libmpc-dev libmpfr-dev libgmp-dev \
+        gawk build-essential bison flex texinfo gperf libtool patchutils bc \
+        zlib1g-dev libexpat-dev git \
+        libglib2.0-dev libfdt-dev libpixman-1-dev \
+        libncurses5-dev libncursesw5-dev ninja-build \
+        python3 autopoint pkg-config zip unzip screen \
+        make libxext-dev libxrender-dev libxtst-dev \
+        libxt-dev libcups2-dev libfreetype6-dev \
+        mercurial libasound2-dev cmake libfontconfig1-dev python3-pip \
+        gettext
 ```
 
 除此之外，额外依赖库还需要：
@@ -44,17 +48,44 @@ $ pip3 install docwriter
 $ git clone https://github.com/riscv/riscv-gnu-toolchain
 ```
 
-进入源码目录：
+进入源码目录并checkout主目录到固定版本：
 
 ```text
 $ cd riscv-gnu-toolchain
+$ git checkout b39e36
 ```
 
-移除qemu子目录（后续在官网下载最新的源码），并拉取子目录代码：
+移除qemu子目录（后续在官网下载最新的源码）及riscv-newlib子目录，拉取子目录代码并checkout到固定版本：
 
 ```text
 $ git rm qemu
+$ git rm riscv-newlib
 $ git submodule update --init --recursive
+
+# riscv-gcc
+$ cd riscv-gcc
+$ git checkout 5964b5
+$ cd -
+
+# riscv-binutils
+$ cd riscv-binutils
+$ git checkout 116a73
+$ cd -
+
+# riscv-gdb
+$ cd riscv-gdb
+$ git checkout 5da071
+$ cd -
+
+# riscv-glibc
+$ cd riscv-glibc
+$ git checkout 9826b0
+$ cd -
+
+# riscv-dejagnu
+$ cd riscv-dejagnu
+$ git checkout 4ea498
+$ cd -
 ```
 
 ##### 1.2 编译 Linux 的交叉工具链
