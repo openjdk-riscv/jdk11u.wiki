@@ -18,10 +18,10 @@ Codename:       focal
 提前需要安装的工具链相关的软件如下：
 
 ```text
-$ apt-get update -qq \
+$ sudo apt-get update -qq \
 	&& \
 	DEBIAN_FRONTEND=noninteractive \
-	apt install -y -qq --no-install-recommends \
+	sudo apt install -y -qq --no-install-recommends \
         autoconf automake autotools-dev curl libmpc-dev libmpfr-dev libgmp-dev \
         gawk build-essential bison flex texinfo gperf libtool patchutils bc \
         zlib1g-dev libexpat-dev git \
