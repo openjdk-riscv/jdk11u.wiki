@@ -140,7 +140,7 @@ $ /path/to/jdk/java -jar SPECjvm2008.jar -ikv -ict -coe startup.helloworld
 执行完整的测试并记录日志，例：
 
 ```
-$ /path/to/jdk/java -jar SPECjvm2008.jar -ikv -ict -coe 2>&1 > SPECjvm2008.log
+$ /path/to/jdk/java -jar SPECjvm2008.jar -ikv -ict -coe > SPECjvm2008.log 2>&1 
 ```
 
 其他常用可选参数
