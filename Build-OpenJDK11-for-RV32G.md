@@ -280,7 +280,7 @@ $ tar -xzvf jdk-10_linux-x64_bin_ri.tar.gz
 
 #### 6. 开始构建JDK
 
-运行以下命令：
+Zero 版本构建运行以下命令：
 
 ```text
 $ bash configure \
@@ -290,12 +290,38 @@ $ bash configure \
 --with-boot-jdk=/path/to/jdk-10 \
 --with-native-debug-symbols=none \
 --with-jvm-variants=zero \
---with-jvm-interpreter=cpp \
---prefix=$PWD/nodebug_32
-$ make JOBS=$(nproc) && make install
+--with-jvm-interpreter=cpp
+
+make JOBS=$(nproc) && make install
+```
+模版解释器构建运行以下命令：
+```
+bash configure \
+--openjdk-target=riscv32-unknown-linux-gnu \
+--disable-warnings-as-errors \
+--with-sysroot=/home/zifeihan/riscv/riscv32/sysroot \
+--with-boot-jdk=/home/zifeihan/jre/jre11 \
+--with-jvm-variants=core \
+--with-debug-level=slowdebug \
+--with-native-debug-symbols=internal
+
+make JOBS=$(nproc) && make install
 ```
 
-完成后可以在当前目录下找到`nodebug_32/jvm/openjdk-11.0.9-internal`目录，即为构建好的镜像。
+C2 版本构建命令:
+```
+bash configure \
+--openjdk-target=riscv32-unknown-linux-gnu \
+--disable-warnings-as-errors \
+--with-sysroot=/home/zifeihan/riscv/riscv32/sysroot \
+--with-boot-jdk=/home/zifeihan/jre/jre11 \
+--with-jvm-variants=custom \
+--with-jvm-features=cds,cmsgc,compiler2,epsilongc,g1gc,jfr,jni-check,jvmti,management,nmt,parallelgc,serialgc,services,vm-structs \
+--with-debug-level=slowdebug \
+--with-native-debug-symbols=internal
+
+make JOBS=$(nproc) && make install
+```
 
 #### 7. 使用QEMU进行测试
 
@@ -331,7 +357,6 @@ $ sudo reboot
 之后使用QEMU的用户模式来进行测试：
 
 ```text
-$ cd nodebug_32/jvm/openjdk-11.0.9-internal/bin
 $ /path/to/qemu/bin/qemu-riscv32 -L /path/to/riscv32/sysroot ./java -version
 ```
 
