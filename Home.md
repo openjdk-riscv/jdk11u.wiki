@@ -23,7 +23,7 @@ RV32G的移植，基于OpenJDK的jdk-11.0.9-ga tag（commit 4611607d73fcce33bbaf
 
 ## 入门
 
-- [交叉编译RV32G的OpenJDK11(ZERO)](Build-OpenJDK11(zero-VM)-for-RV32G)
+- [交叉编译RV32G的OpenJDK11](Build-OpenJDK11-for-RV32G)
 - [编译JDK所需额外库的安装脚本](External-Libraries)
 - [编译配置简介](Configure-Guide)
 - [使用QEMU用户模式执行Java二进制文件及调试](Run-or-debug-with-QEMU-user-mode)
